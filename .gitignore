@@ -1,0 +1,25 @@
+# 忽略虚拟环境
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+
+# 忽略缓存与配置（含本机路径）
+_cache/
+_rendered/
+config.json
+
+# 忽略所有票据与生成结果（重要：防止个人信息泄露）
+*.pdf
+*.xlsx
+*.xls
+票据*/
+报销单*/
+发票图片/
+
+# 编辑器
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
