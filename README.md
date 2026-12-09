@@ -58,9 +58,11 @@ python -m venv .venv
 .venv/bin/python -m pip install -r requirements.txt
 ```
 
-> 国内直连 PyPI 大约只有 10KB/s，装 Pillow 要十分钟。加个镜像源快几十倍：
-> `uv sync --default-index https://pypi.tuna.tsinghua.edu.cn/simple`，
-> 或 pip 加 `-i https://pypi.tuna.tsinghua.edu.cn/simple`。
+> **国内下载慢？** PyPI 直连大约只有 10KB/s，装 Pillow 要十分钟。
+>
+> - 用 uv：`uv sync --default-index https://pypi.tuna.tsinghua.edu.cn/simple`
+>   （uv 会把 `uv.lock` 的源改成本地镜像，**别把这次改动提交回仓库**）
+> - 或用 pip：`pip install -r requirements.txt -i https://pypi.tuna.tsinghua.edu.cn/simple`
 
 ## 使用
 
