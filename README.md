@@ -38,32 +38,43 @@
 
 ## 安装
 
+推荐用 [uv](https://docs.astral.sh/uv/)（比 pip 快一个数量级）：
+
 ```bash
-git clone https://github.com/<your-name>/invoice2sheet.git
+git clone https://github.com/serendipity060921/invoice2sheet.git
 cd invoice2sheet
+uv sync
+```
+
+`uv sync` 会按 `uv.lock` 精确还原依赖，版本和作者环境完全一致。
+
+**不想用 uv 也可以**：
+
+```bash
 python -m venv .venv
+# Windows
+.venv\Scripts\python -m pip install -r requirements.txt
+# macOS / Linux
+.venv/bin/python -m pip install -r requirements.txt
 ```
 
-Windows：
-
-```bat
-.venv\Scripts\python -m pip install -r requirements.txt -i https://pypi.tuna.tsinghua.edu.cn/simple
-```
-
-> 国内一定要加镜像源，直连 PyPI 大约只有 10KB/s，装 Pillow 要十分钟；清华源只要十几秒。
+> 国内直连 PyPI 大约只有 10KB/s，装 Pillow 要十分钟。加个镜像源快几十倍：
+> `uv sync --default-index https://pypi.tuna.tsinghua.edu.cn/simple`，
+> 或 pip 加 `-i https://pypi.tuna.tsinghua.edu.cn/simple`。
 
 ## 使用
 
 **图形界面**
 
 ```bash
-.venv\Scripts\pythonw gui.py
+uv run pythonw gui.py      # Windows
+uv run python gui.py       # macOS / Linux
 ```
 
 **命令行**
 
 ```bash
-.venv\Scripts\python scan_folder.py --input 票据文件夹 --output 报销单.xlsx
+uv run python scan_folder.py --input 票据文件夹 --output 报销单.xlsx
 ```
 
 ## 文件说明

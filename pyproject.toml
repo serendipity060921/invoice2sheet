@@ -1,0 +1,11 @@
+[project]
+name = "invoice2sheet"
+version = "0.1.0"
+description = "网约车报销单生成器：扫描票据 PDF，自动按月生成报销 Excel"
+requires-python = ">=3.9"
+dependencies = [
+    "openpyxl>=3.1.5",
+    "pdfminer-six>=20251107",
+    "pillow>=11.3.0",
+    "pypdfium2>=5.15.2",
+]
